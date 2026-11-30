@@ -152,4 +152,8 @@ eleventyConfig.addWatchTarget('./elva/templates/*', { resetConfig: true });
 
 To your `.eleventy.js` file.
 
+## Keeping packages up to date
+
+If you fork this project on GitHub, [Dependabot](https://docs.github.com/en/code-security/dependabot) will keep `elva-plugin` and other dependencies up to date. Dependabot will automatically open pull requests when new versions are available. This is the recommended way to stay current with plugin updates without manual intervention.
+
 Now lets look at [setting up your project](/documentation/setup/).

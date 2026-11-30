@@ -168,7 +168,11 @@ You can use the CLI to manage languages and content directly from the command li
 - `npx elva translations remove` - Remove a translation
 - `npx elva translations sync` - Sync missing keys from the default language to other locales
 
-## Updates
+## Major Updates
+
+### 4.5.0
+
+The core of elva has been extracted into a separate [elva-plugin](https://github.com/scottsweb/elva-plugin) package. This means less code to navigate in the starter, and you'll automatically get updates and fixes whenever the plugin is updated — no need to manually sync or rebase.
 
 ### 4.0.0
 
