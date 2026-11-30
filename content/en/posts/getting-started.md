@@ -1,6 +1,6 @@
 ---
 title: Getting started
-date: 2026-06-12
+date: 2026-06-14
 tags:
   - tag1
   - tag2
@@ -47,3 +47,5 @@ To use [Front Matter CMS](https://frontmatter.codes/), install [VSCodium](https:
 ## Command Line Interface
 
 elva includes a built-in CLI tool accessible via `npx elva`. It provides an interactive menu for managing your site's content, languages, collections, blogroll, and setup configuration. It's a great place to start with the [setup of your site](/documentation/setup/).
+
+Perhaps next you'd like to [understand how your project is structured](/documentation/how-the-sausage-is-made/)?

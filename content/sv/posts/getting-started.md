@@ -2,7 +2,7 @@
 title: Komma igång
 seo:
   slug: komma-igang
-date: 2026-06-12
+date: 2026-06-14
 tags:
   - tag1
   - tag2
@@ -48,3 +48,5 @@ For att använda [Front Matter CMS](https://frontmatter.codes/), installera [VSC
 ## Kommandotolgsgränssnitt
 
 elva inneháller ett inbyggt CLI-verktyg som tillgángs via `npx elva`. Det erbjuder ett interaktivt menygránssnitt for att hantera ditt sites inneháll, sprák, samlingar och instállningskonfiguration. Det ár en bra utgángspunkt for [att instállla din webbplats](/sv/dokumentation/installningar/).
+
+Kanske vill du härnäst [förstå hur ditt projekt är uppbyggt](/sv/dokumentation/hur-korven-tillverkas/)?
