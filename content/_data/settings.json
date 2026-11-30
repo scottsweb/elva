@@ -29,7 +29,7 @@
 	"theme": "default",
 	"toc": [2, 3],
 	"templates": ["robots", "sitemap", "manifest", "blogroll", "search", "feed"],
-	"plugins": ["rss", "render", "anchors", "syntaxhighlight", "embeds"],
+	"plugins": ["rss", "render", "anchors", "syntaxhighlight", "embeds", "markdown-ins", "markdown-mark", "markdown-sub", "markdown-sup", "markdown-anchor", "markdown-attrs", "markdown-figures", "markdown-toc"],
 	"norobots": true,
 	"images": {
 		"widths": [300, 600, 1200, 2400, "auto"],

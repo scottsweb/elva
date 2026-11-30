@@ -140,15 +140,6 @@
             }
           }
         },
-        "toc": {
-          "type": "array",
-          "title": "Table of Contents Levels",
-          "default": [2, 3],
-          "items": {
-            "type": "number",
-            "enum": [1, 2, 3, 4, 5, 6]
-          }
-        },
         "templates": {
           "type": "array",
           "title": "Virtual Templates",
@@ -161,10 +152,19 @@
         "plugins": {
           "type": "array",
           "title": "Optional Plugins",
-          "default": ["rss", "render", "anchors", "syntaxhighlight", "embeds"],
+          "default": ["rss", "render", "anchors", "syntaxhighlight", "embeds", "markdown-ins", "markdown-mark", "markdown-sub", "markdown-sup", "markdown-anchor", "markdown-attrs", "markdown-figures", "markdown-toc"],
           "items": {
             "type": "string",
-            "enum": ["rss", "render", "anchors", "syntaxhighlight", "embeds"]
+            "enum": ["rss", "render", "anchors", "syntaxhighlight", "embeds", "markdown-ins", "markdown-mark", "markdown-sub", "markdown-sup", "markdown-anchor", "markdown-attrs", "markdown-figures", "markdown-toc"]
+          }
+        },
+        "toc": {
+          "type": "array",
+          "title": "Table of Contents Levels",
+          "default": [2, 3],
+          "items": {
+            "type": "number",
+            "enum": [1, 2, 3, 4, 5, 6]
           }
         },
         "images": {
