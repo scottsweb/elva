@@ -2,7 +2,7 @@
 
 // Imports --------------------------------------------
 
-import elva from '@elva/plugin';
+import elva from 'elva-plugin';
 import settings from './content/_data/settings.json' with { type: 'json' };
 
 // 11ty -----------------------------------------------
