@@ -8,7 +8,7 @@ tags:
   - tag6
 ---
 
-Elva är byggt av två lager: `1.` pluginet (delad konfiguration och verktyg) och `1.` starttemat (ditt innehåll, tema och konfiguration). Det är bra att förstå hur dessa två delar passar ihop:
+elva är uppbyggt av två lager: `1.` insticksprogrammet (delad konfiguration och verktyg) och `1.` starttemat (ditt innehåll, tema och konfiguration). Det är bra att förstå hur dessa delar hänger ihop.
 
 ## Mappstruktur
 
@@ -35,7 +35,7 @@ my-site/
 ├── themes/
 │   └── default/            # ditt tema
 └── node_modules/
-    └── elva-plugin/        # insticksprogrammet
+    └── elva-plugin/        # pluginet
 ```
 
 elva (temat och pluginet) har noggrant konstruerats för att tydligt separera innehåll, presentation och konfiguration.
@@ -59,75 +59,41 @@ elva (temat och pluginet) har noggrant konstruerats för att tydligt separera in
 
 Pluginet levereras installerat och konfigurerat med denna elva-startare, men om du vill installera `elva-plugin` i ett annat projekt, se [plugin readme](https://github.com/scottsweb/elva-plugin).
 
-## Datafiler
+## Starttemat
 
-### settings.json
+[Temat](https://github.com/scottsweb/elva) (detta repo) är platsen för ditt innehåll, din design och din konfiguration. Det är här du börjar bygga.
+
+### Datafiler
+
+#### settings.json
 
 Huvudkonfigurationsfilen. Kontrollerar temainställningar, virtuella mallar, plugin, bildformat, inbäddningar med mera. Här är ett exempel:
 
 ``` json
-{
-  "theme": "default",
-  "cdn": false,
-  "toc": [2, 3],
-  "templates": ["robots", "sitemap", "manifest", "blogroll", "search", "feed"],
-  "plugins": [
-    "rss",
-    "render",
-    "anchors",
-    "syntaxhighlight",
-    "embeds",
-    "markdown-ins",
-    "markdown-mark",
-    "markdown-sub",
-    "markdown-sup",
-    "markdown-anchor",
-    "markdown-attrs",
-    "markdown-figures",
-    "markdown-toc"
-  ],
-  "norobots": true,
-  "images": {
-    "widths": [300, 600, 1200, 2400, "auto"],
-    "formats": ["avif", "webp", "svg", "auto"]
-  },
-  "embeds": {
-    "use": [
-      "twitter",
-      "youtube",
-      "vimeo",
-      "instagram",
-      "tiktok",
-      "openstreetmap",
-      "ted",
-      "soundcloud",
-      "spotify"
-    ]
-  }
-}
+{% include "../../_data/settings.json" %}
 ```
 
-### locales.json
-
-Definierar språk, deras visningsnamn och vilket som är standard. Minst en språkinställning krävs. Lär dig hur du [hanterar språk](/sv/dokumentation/sprakhantering/).
-
-### types.json
-
-Definierar samlingar (inlägg, sidor, projekt etc.) och deras inställningar. Behöver denna samling ett RSS-flöde? Ska den vara sökbar? Lär dig hur du [hanterar samlingar](/sv/dokumentation/samlingar/).
-
-### translations/*
-
-Översättningsfiler per språk. Läs mer om [hantera översättningar](/sv/dokumentation/oversattningar/).
-
-### stopwords/*
-
-Stoppordslistor per språk som används för sökning. Varje språkfil innehåller en JSON-matris med ord som ska exkluderas från sökresultaten.
-
-### Beräknade inställningar
+#### Beräknade inställningar
 
 Statisk konfiguration finns i `settings.json`. Beräknade värden som är beroende av logik (URL, produktions-/stagingdetektering) placeras i `.eleventy.js` via `addGlobalData('settings', {...})`. Pluginet sammanfogar de två till ett enda inställningsobjekt.
 
-## Lokala åsidosättningar
+#### locales.json
+
+Definierar språk, deras visningsnamn och vilket som är standard. Minst en språkinställning krävs. Lär dig hur du [hanterar språk](/sv/dokumentation/sprakhantering/).
+
+#### types.json
+
+Definierar samlingar (inlägg, sidor, projekt etc.) och deras inställningar. Behöver denna samling ett RSS-flöde? Ska den vara sökbar? Lär dig hur du [hanterar samlingar](/sv/dokumentation/samlingar/).
+
+#### translations/*
+
+Översättningsfiler per språk. Läs mer om [hantera översättningar](/sv/dokumentation/oversattningar/).
+
+#### stopwords/*
+
+Stoppordslistor per språk som används för sökning. Varje språkfil innehåller en JSON-matris med ord som ska exkluderas från sökresultaten.
+
+### Lokala åsidosättningar
 
 Släpp filer i en `elva/`-mapp i din projektrot för att skugga pluginets standardinställningar:
 
@@ -144,7 +110,7 @@ Pluginet kontrollerar `elva/` först för filter, plugin, mallar, kortkoder och 
 
 Du kan också definiera nya filter, plugin, mallar, kortkoder och transformationer i samma mappar och de kommer att laddas automatiskt för dig.
 
-### Bevakning av virtuella mallar
+#### Bevakning av virtuella mallar
 
 11ty bevakar inte [virtuella mallar](https://www.11ty.dev/docs/virtual-templates/) (mallar som registrerats via `addTemplate`). Om du åsidosätter mallar från ett plugin i din mapp `elva/templates/` och vill ha automatisk uppdatering (hot-reload), lägg till följande:
 
@@ -154,7 +120,7 @@ eleventyConfig.addWatchTarget('./elva/templates/*', { resetConfig: true });
 
 Till din `.eleventy.js`-fil.
 
-## Hålla paket uppdaterade
+### Hålla paket uppdaterade
 
 Om du skapar en fork av det här projektet på GitHub kommer [Dependabot](https://docs.github.com/en/code-security/dependabot) att hålla `elva-plugin` och andra beroenden uppdaterade. Dependabot skapar automatiskt pull requests när nya versioner finns tillgängliga. Detta är det rekommenderade sättet att hålla sig uppdaterad med plugin-versioner utan manuella ingrepp.
 

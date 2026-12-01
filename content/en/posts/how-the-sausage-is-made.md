@@ -6,7 +6,7 @@ tags:
   - tag6
 ---
 
-elva is built from two layers: `1.` the plugin (shared configuration and tooling) and `1.` the starter theme (your content, theme, and configuration). It's useful to understand how these two pieces fit together:
+elva is built from two layers: `1.` the plugin (shared configuration and tooling) and `1.` the starter theme (your content, theme, and configuration). It's useful to understand how these pieces fit together.
 
 ## Folder structure
 
@@ -57,75 +57,41 @@ elva (the theme and plugin) has been carefully constructed to cleanly separate c
 
 The plugin comes installed and configured with this elva starter, but if you wish to install `elva-plugin` into another project, see the [plugin readme](https://github.com/scottsweb/elva-plugin).
 
-## Data files
+## The starter theme
 
-### settings.json
+[The theme](https://github.com/scottsweb/elva) (this repo) is the place for your content, design and configuration. It's where you begin building.
+
+### Data files
+
+#### settings.json
 
 The main configuration file. Controls theme settings, virtual templates, plugins, image formats, embeds, and more. Here is an example:
 
 ``` json
-{
-  "theme": "default",
-  "cdn": false,
-  "toc": [2, 3],
-  "templates": ["robots", "sitemap", "manifest", "blogroll", "search", "feed"],
-  "plugins": [
-    "rss",
-    "render",
-    "anchors",
-    "syntaxhighlight",
-    "embeds",
-    "markdown-ins",
-    "markdown-mark",
-    "markdown-sub",
-    "markdown-sup",
-    "markdown-anchor",
-    "markdown-attrs",
-    "markdown-figures",
-    "markdown-toc"
-  ],
-  "norobots": true,
-  "images": {
-    "widths": [300, 600, 1200, 2400, "auto"],
-    "formats": ["avif", "webp", "svg", "auto"]
-  },
-  "embeds": {
-    "use": [
-      "twitter",
-      "youtube",
-      "vimeo",
-      "instagram",
-      "tiktok",
-      "openstreetmap",
-      "ted",
-      "soundcloud",
-      "spotify"
-    ]
-  }
-}
+{% include "../../_data/settings.json" %}
 ```
 
-### locales.json
-
-Defines languages, their display names, and which one is the default. At least one locale is required. Learn how to [manage languages](/documentation/adding-additional-languages/).
-
-### types.json
-
-Defines collections (posts, pages, projects, etc.) and their settings. Does this collection need an RSS feed? Should it be searchable? Learn how to [manage collections](/documentation/collections/).
-
-### translations/*
-
-Per-language translation files. Learn more about [managing translations](/documentation/translations/).
-
-### stopwords/*
-
-Per-language stopword lists used for search. Each language file contains a JSON array of words to exclude from search results.
-
-### Computed settings
+#### Computed settings
 
 Static configuration lives in `settings.json`. Calculated values that depend logic (URL, production/staging detection) go in `.eleventy.js` via `addGlobalData('settings', {...})`. The plugin merges the two together into a single settings object.
 
-## Local overrides
+#### locales.json
+
+Defines languages, their display names, and which one is the default. At least one locale is required. Learn how to [manage languages](/documentation/adding-additional-languages/).
+
+#### types.json
+
+Defines collections (posts, pages, projects, etc.) and their settings. Does this collection need an RSS feed? Should it be searchable? Learn how to [manage collections](/documentation/collections/).
+
+#### translations/*
+
+Per-language translation files. Learn more about [managing translations](/documentation/translations/).
+
+#### stopwords/*
+
+Per-language stopword lists used for search. Each language file contains a JSON array of words to exclude from search results.
+
+### Local overrides
 
 Drop files into an `elva/` folder at your project root to shadow the plugin's defaults:
 
@@ -142,7 +108,7 @@ The plugin checks `elva/` first for filters, plugins, templates, shortcodes, and
 
 You can also define new filters, plugins, templates, shortcodes and transforms in the same folders and they will be auto-loaded for you.
 
-### Watching virtual templates
+#### Watching virtual templates
 
 11ty doesn't watch [virtual templates](https://www.11ty.dev/docs/virtual-templates/) (templates registered via `addTemplate`). If you override plugin templates in your `elva/templates/` folder and want hot-reload, add:
 
@@ -152,7 +118,7 @@ eleventyConfig.addWatchTarget('./elva/templates/*', { resetConfig: true });
 
 To your `.eleventy.js` file.
 
-## Keeping packages up to date
+### Keeping packages up to date
 
 If you fork this project on GitHub, [Dependabot](https://docs.github.com/en/code-security/dependabot) will keep `elva-plugin` and other dependencies up to date. Dependabot will automatically open pull requests when new versions are available. This is the recommended way to stay current with plugin updates without manual intervention.
 
