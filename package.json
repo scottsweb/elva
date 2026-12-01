@@ -46,7 +46,7 @@
     "@eslint/js": "^10.0.1",
     "@frontmatter/extensibility": "^0.0.18",
     "cross-env": "^10.1.0",
-    "elva-plugin": "^1.0.0",
+    "elva-plugin": "^1.0.1",
     "eslint": "^10.14.0",
     "globals": "^17.14.0",
     "playwright": "^1.65.1",
