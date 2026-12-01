@@ -8,8 +8,7 @@
     "build:prod": "npm run clean && cross-env NODE_ENV=production npx @11ty/eleventy",
     "build:stage": "npm run clean && cross-env NODE_ENV=staging npx @11ty/eleventy",
     "dev": "npm run clean && npx @11ty/eleventy --watch --serve --incremental",
-    "clean": "npx --package=elva-plugin elva clean",
-    "elva": "node ./node_modules/elva-plugin/cli/index.js",
+    "clean": "npx elva clean",
     "debug": "cross-env DEBUG=Eleventy* npm run dev",
     "benchmark": "cross-env DEBUG=Eleventy:Benchmark* npm run build:prod",
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -42,12 +41,14 @@
     "email": "git@scott.ee"
   },
   "license": "MIT",
-  "devDependencies": {
+  "dependencies": {
     "@11ty/eleventy": "4.0.0-alpha.12",
+    "elva-plugin": "^1.0.1"
+  },
+  "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@frontmatter/extensibility": "^0.0.18",
     "cross-env": "^10.1.0",
-    "elva-plugin": "^1.0.1",
     "eslint": "^10.14.0",
     "globals": "^17.14.0",
     "playwright": "^1.65.1",
