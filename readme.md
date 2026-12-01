@@ -39,7 +39,8 @@ Features include:
 
 ### Other things
 
-* [A CLI](https://elva.scott.ee/documentation/setup/) for managing languages, setup and common tasks (`npx elva`)
+* [Comprehensive documentation](https://elva.scott.ee/documentation/)
+* [A CLI](https://elva.scott.ee/documentation/setup/) for managing languages, setup and common tasks (`npx elva`). Installed as part of the [elva-plugin](https://github.com/scottsweb/elva-plugin)
 * [Search API](https://elva.scott.ee/api/search.json) (see `dist/api/search.json`) with [example implementation](https://elva.scott.ee/404). Any content tagged `_search` will appear in the search index
 * [Front Matter CMS](https://frontmatter.codes/)
 * Open graph image generation (dev server must be running)
@@ -104,8 +105,8 @@ For next steps, [see the documentation](https://elva.scott.ee/documentation/).
 
 ## Personalisation Checklist
 
-- [ ] In `.eleventy.js` you'll see some dynamic settings for `url`, `isProduction` and `isStaging` (under `Global Settings`). Make sure these environment variables are set in staging and production and tweak as necessary. You must set at `URL` environment variable for production builds to work properly as certain meta tags and the CDN require a full domain.
-- [ ] [Configure your site settings](https://elva.scott.ee/documentation/setup/)
+- [ ] In `.eleventy.js` you'll see some dynamic settings for `url`, `isProduction` and `isStaging` (under `Computed Settings`). Make sure these environment variables are set in staging and production and tweak as necessary. You must set at `URL` environment variable for production builds to work properly as certain meta tags and the CDN require a full domain.
+- [ ] [Configure your site settings](https://elva.scott.ee/documentation/setup/) with `npx elva setup site`
 - [ ] [Configure site languages via the CLI](https://elva.scott.ee/documentation/adding-additional-languages/) `npx elva`, under the `Languages` sub-menu
 - [ ] Set your own default images, icons and favicon by replacing the images in `/content/assets/img/` 
 - [ ] [Add your content](https://elva.scott.ee/documentation/content/) — it's easiest to do this with Front Matter CMS which exposes [all front matter](https://elva.scott.ee/documentation/frontmatter/) in the UI
