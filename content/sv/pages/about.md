@@ -42,7 +42,8 @@ Funktioner inkluderar:
 
 ### Andra saker
 
-* [Ett CLI](/sv/dokumentation/installningar/) för att hantera språk, installation och vanliga uppgifter (`npx elva`)
+* [Omfattande dokumentation](/sv/dokumentation/)
+* [Ett CLI](/sv/dokumentation/installningar/) för hantering av språk, konfiguration och vanliga uppgifter (`npx elva`). Installeras som en del av [elva-plugin](https://github.com/scottsweb/elva-plugin)
 * [Sök-API](https://elva.scott.ee/api/search.json) (se `dist/api/search.json`) med [exempel på implementering](https://elva.scott.ee/404). Allt innehåll som är taggat med `_search` kommer att inkluderas i sökindexet
 * [Front Matter CMS](https://frontmatter.codes/)
 * Generering av öppna grafbilder (utvecklingsservern måste vara igång)
