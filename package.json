@@ -8,7 +8,7 @@
     "build:prod": "npm run clean && cross-env NODE_ENV=production npx @11ty/eleventy",
     "build:stage": "npm run clean && cross-env NODE_ENV=staging npx @11ty/eleventy",
     "dev": "npm run clean && npx @11ty/eleventy --watch --serve --incremental",
-    "clean": "npm run elva clean",
+    "clean": "npx --package=elva-plugin elva clean",
     "elva": "node ./node_modules/elva-plugin/cli/index.js",
     "debug": "cross-env DEBUG=Eleventy* npm run dev",
     "benchmark": "cross-env DEBUG=Eleventy:Benchmark* npm run build:prod",
