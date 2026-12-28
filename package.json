@@ -50,7 +50,7 @@
     "@frontmatter/extensibility": "^0.0.18",
     "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-jinja-template": "^2.2.0"
